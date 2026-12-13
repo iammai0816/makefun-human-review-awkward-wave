@@ -9,6 +9,8 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 180
     assert len(ENTRY.split()) <= 25
     assert ENTRY.endswith("★★☆☆☆")
+    # Judge gate: the star rating closes the single sentence, 2 of 5 filled.
+    assert ENTRY.count("★") == 2 and ENTRY.count("☆") == 3
     assert not any(mark in ENTRY for mark in ".!?")
     assert "\n" not in ENTRY
     if os.path.isdir("/output"):
